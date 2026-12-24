@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Meowie 🐱</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { --bg:#110f17; --card:#1a1625; --card-2:#221d30; --border:rgba(255,255,255,.08); --text:#f8f7fc; --muted:#9e96b0; --gold:#ffd447; --pink:#ff5ca8; --blue:#2f80ed; --green:#2ee59d; --red:#ff5a67; }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;padding:0 0 92px;font-family:system-ui,-apple-system,"Vazirmatn",sans-serif;background:radial-gradient(circle at top,#1f1930 0%,var(--bg) 55%);color:var(--text);min-height:100vh;overflow-x:hidden}
+    .page{display:none;padding:14px;max-width:480px;margin:0 auto}.page.active{display:block}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .brand{font-weight:800;font-size:16px}
+    .balance-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+    .coin-dot{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff4a3,var(--gold) 60%,#c98a00);display:inline-block}
+    .profile-card{background:var(--card);border:1px solid rgba(255,190,220,.14);border-radius:24px;padding:26px 16px;text-align:center}
+    .avatar-ring{width:104px;height:104px;margin:0 auto 12px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#ffd447,#ff5ca8,#7b4dff)}
+    .avatar-inner{width:100%;height:100%;border-radius:50%;background:#201a2e;display:flex;align-items:center;justify-content:center;font-size:46px}
+    .glow-divider{height:2px;margin:18px auto;width:82%;background:linear-gradient(90deg,transparent,var(--pink),var(--gold),var(--pink),transparent)}
+    .stats-bar{display:flex;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:12px}
+    .stat-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}.stat-sep{width:1px;height:32px;background:var(--border)}
+    .games-grid,.players-list{display:grid;gap:10px;margin-top:10px}
+    .game-card,.player-row{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between}
+    .space-stage{position:relative;height:210px;border-radius:22px;background:radial-gradient(circle at 50% 60%,#1d1f2e 0%,#0d0e14 100%);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+    .crash-mult{position:absolute;top:14px;left:16px;font-size:26px;font-weight:900;direction:ltr}
+    .rocket{font-size:60px;transform:rotate(45deg);transition:transform .1s linear}
+    .history-row{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;direction:ltr}
+    .mult-pill{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--green);color:var(--green)}
+    .bet-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px;color:var(--text);font-size:15px;text-align:center;margin-bottom:10px}
+    .bet-btn{width:100%;border:0;border-radius:16px;padding:14px;background:linear-gradient(180deg,#3f9bff,#1f6fe5);color:#fff;font-size:16px;font-weight:800}
+    .bet-btn.cashout{background:linear-gradient(180deg,#32e69c,#16a36b)}
+    .mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+    .mine-tile{aspect-ratio:1;border-radius:12px;border:1px solid var(--border);background:var(--card-2);color:var(--text);font-size:22px}
+    .plinko-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;margin-bottom:12px}
+    .plinko-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+    .p-slot{padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;font-weight:800;direction:ltr}
+    .bottom-nav{position:fixed;bottom:10px;left:12px;right:12px;max-width:456px;margin:0 auto;background:#161220;border:1px solid var(--border);border-radius:24px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .nav-item{border:0;background:transparent;color:var(--muted);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}
+    .nav-item.active{background:rgba(255,92,168,.16);color:var(--text)}
+    .back-btn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:6px 12px}
+    .status-msg{text-align:center;font-size:13px;color:var(--gold);min-height:20px;margin-top:8px}
+  </style>
+</head>
+<body>
+  <section id="page-profile" class="page active">
+    <div class="topbar"><div class="brand">Meowie 🐱</div><div class="balance-pill"><span class="coin-dot"></span><span class="bal">40,000,000,000</span></div></div>
+    <div class="profile-card">
+      <div class="avatar-ring"><div class="avatar-inner">🐱</div></div>
+      <h2 id="profName" style="margin:0 0 6px">fazel</h2>
+      <div id="profUser" style="color:var(--muted);font-size:13px;direction:ltr">@ltiif</div>
+      <div class="glow-divider"></div>
+      <div class="stats-bar">
+        <div class="stat-col"><span style="font-size:12px;color:var(--muted)">سطح</span><strong style="color:var(--pink);font-size:20px">27</strong></div>
+        <div class="stat-sep"></div>
+        <div class="stat-col"><span style="font-size:12px;color:var(--muted)">میو پوینت‌ها</span><strong class="bal" style="color:var(--gold);font-size:17px;direction:ltr">40,000,000,000</strong></div>
+      </div>
+      <div class="glow-divider"></div>
+      <div style="display:flex;justify-content:center;gap:12px">
+        <button class="back-btn" onclick="claimDaily()">🎁 جایزه</button>
+        <button class="back-btn" onclick="switchTab('games')">🏆 بازی‌ها</button>
+      </div>
+      <div class="status-msg" id="dailyStatus"></div>
+    </div>
+  </section>
+  <section id="page-games" class="page">
+    <div class="topbar"><div class="brand">🎮 بازی‌ها</div><div class="balance-pill"><span class="coin-dot"></span><span class="bal">40,000,000,000</span></div></div>
+    <div class="games-grid">
+      <div class="game-card" onclick="switchTab('crash')"><div><strong>🚀 انفجار (راکت)</strong><div style="font-size:12px;color:var(--muted)">ضریب بالا می‌ره، قبل از انفجار برداشت کن</div></div><span>🚀</span></div>
+      <div class="game-card" onclick="switchTab('mines')"><div><strong>💣 مین</strong><div style="font-size:12px;color:var(--muted)">خونه‌های امن رو باز کن</div></div><span>💣</span></div>
+      <div class="game-card" onclick="switchTab('plinko')"><div><strong>🎯 پلینکو</strong><div style="font-size:12px;color:var(--muted)">توپ رو رها کن</div></div><span>🎯</span></div>
+    </div>
+  </section>
+  <section id="page-crash" class="page">
+    <div class="topbar"><button class="back-btn" onclick="switchTab('games')">→ بازگشت</button><div class="balance-pill"><span class="coin-dot"></span><span class="bal">40,000,000,000</span></div></div>
+    <div class="space-stage"><div class="crash-mult" id="crashMult">1.00x</div><div class="rocket" id="rocketIcon">🚀</div></div>
+    <div class="history-row" id="crashHistory"><span class="mult-pill">1.13x</span><span class="mult-pill">4.21x</span><span class="mult-pill">6.07x</span></div>
+    <input class="bet-input" id="crashBet" type="number" value="10000" />
+    <button class="bet-btn" id="crashBtn" onclick="toggleCrash()">ثبت شرط</button>
+    <div class="status-msg" id="crashStatus"></div>
+  </section>
+  <section id="page-mines" class="page">
+    <div class="topbar"><button class="back-btn" onclick="switchTab('games')">→ بازگشت</button><div class="balance-pill"><span class="coin-dot"></span><span class="bal">40,000,000,000</span></div></div>
+    <input class="bet-input" id="minesBet" type="number" value="10000" />
+    <button class="bet-btn" id="minesBtn" onclick="startMines()">شروع بازی مین</button>
+    <div class="mines-grid" id="minesGrid"></div>
+    <div class="status-msg" id="minesStatus"></div>
+  </section>
+  <section id="page-plinko" class="page">
+    <div class="topbar"><button class="back-btn" onclick="switchTab('games')">→ بازگشت</button><div class="balance-pill"><span class="coin-dot"></span><span class="bal">40,000,000,000</span></div></div>
+    <div class="plinko-box"><div style="font-size:44px">🔮</div><div class="plinko-slots"><div class="p-slot">0.2x</div><div class="p-slot">1.2x</div><div class="p-slot">5.0x</div><div class="p-slot">1.2x</div><div class="p-slot">0.2x</div></div></div>
+    <input class="bet-input" id="plinkoBet" type="number" value="10000" />
+    <button class="bet-btn" onclick="dropPlinko()">رها کردن توپ</button>
+    <div class="status-msg" id="plinkoStatus"></div>
+  </section>
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-profile" onclick="switchTab('profile')"><span>🐱</span><span>پروفایل</span></button>
+    <button class="nav-item" id="nav-games" onclick="switchTab('games')"><span>🎮</span><span>بازی‌ها</span></button>
+    <button class="nav-item" id="nav-crash" onclick="switchTab('crash')"><span>🚀</span><span>راکت</span></button>
+    <button class="nav-item" id="nav-mines" onclick="switchTab('mines')"><span>💣</span><span>مین</span></button>
+  </nav>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    let bal = Number(localStorage.getItem("meowie_bal")) || 40000000000;
+    if (tg) { tg.ready(); tg.expand(); const u = tg.initDataUnsafe?.user; if (u) { profName.textContent = [u.first_name,u.last_name].filter(Boolean).join(" ")||"Meowie"; profUser.textContent = u.username?"@"+u.username:"ID:"+u.id; } }
+    const fmt = n => Math.floor(n).toLocaleString("en-US");
+    function syncBal(){ localStorage.setItem("meowie_bal",String(Math.floor(bal))); document.querySelectorAll(".bal").forEach(e=>e.textContent=fmt(bal)); }
+    syncBal();
+    function switchTab(t){ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active")); document.getElementById("page-"+t).classList.add("active"); document.getElementById("nav-"+t)?.classList.add("active"); }
+    function claimDaily(){ bal+=50000; syncBal(); dailyStatus.textContent="+50,000 میو پوینت!"; }
+    let cTimer=null,cRun=false,cMult=1,cEnd=1,cBet=0;
+    function toggleCrash(){
+      if(cRun){ clearInterval(cTimer); cRun=false; const w=Math.floor(cBet*cMult); bal+=w; syncBal(); crashBtn.classList.remove("cashout"); crashBtn.textContent="ثبت شرط"; crashStatus.textContent=`برداشت ${cMult.toFixed(2)}x (+${fmt(w)})`; return; }
+      cBet=Number(crashBet.value)||0; if(cBet<=0||cBet>bal){ crashStatus.textContent="مبلغ نامعتبر"; return; }
+      bal-=cBet; syncBal(); cRun=true; cMult=1; cEnd=Number((1+Math.random()*4.5).toFixed(2)); crashBtn.classList.add("cashout"); crashBtn.textContent="برداشت سود";
+      cTimer=setInterval(()=>{ cMult+=0.04; crashMult.textContent=cMult.toFixed(2)+"x"; rocketIcon.style.transform=`translateY(${-Math.min(cMult*10,45)}px) rotate(45deg)`; if(cMult>=cEnd){ clearInterval(cTimer); cRun=false; crashBtn.classList.remove("cashout"); crashBtn.textContent="ثبت شرط"; crashStatus.textContent=`انفجار در ${cEnd.toFixed(2)}x`; rocketIcon.style.transform="rotate(45deg)"; } },90);
+    }
+    let mActive=false,mBombs=[],mBet=0,mHits=0;
+    function drawMines(){ minesGrid.innerHTML=""; for(let i=0;i<15;i++){ const b=document.createElement("button"); b.className="mine-tile"; b.textContent="❓"; b.onclick=()=>pickMine(i,b); minesGrid.appendChild(b); } }
+    drawMines();
+    function startMines(){
+      if(mActive){ const w=Math.floor(mBet*(1+mHits*.35)); bal+=w; syncBal(); mActive=false; minesBtn.classList.remove("cashout"); minesBtn.textContent="شروع بازی مین"; minesStatus.textContent=`برداشت +${fmt(w)}`; return; }
+      mBet=Number(minesBet.value)||0; if(mBet<=0||mBet>bal){ minesStatus.textContent="مبلغ نامعتبر"; return; }
+      bal-=mBet; syncBal(); mBombs=[]; while(mBombs.length<3){ const r=Math.floor(Math.random()*15); if(!mBombs.includes(r)) mBombs.push(r); }
+      mHits=0; mActive=true; minesBtn.classList.add("cashout"); minesBtn.textContent="برداشت (1.00x)"; drawMines();
+    }
+    function pickMine(i,el){ if(!mActive||el.disabled)return; el.disabled=true; if(mBombs.includes(i)){ el.textContent="💣"; mActive=false; minesBtn.classList.remove("cashout"); minesBtn.textContent="شروع بازی مین"; minesStatus.textContent="خوردی به مین!"; } else { el.textContent="💎"; mHits++; minesBtn.textContent=`برداشت (${(1+mHits*.35).toFixed(2)}x)`; } }
+    function dropPlinko(){ const b=Number(plinkoBet.value)||0; if(b<=0||b>bal){ plinkoStatus.textContent="مبلغ نامعتبر"; return; } bal-=b; const m=[.2,1.2,5,1.2,.2][Math.floor(Math.random()*5)]; const w=Math.floor(b*m); bal+=w; syncBal(); plinkoStatus.textContent=`${m}x (+${fmt(w)})`; }
+  </script>
+</body></html>
